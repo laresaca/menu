@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
+<meta content="#1B3A5C" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<title>La Resaca Seafood Bar — Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --navy:   #1B3A5C;
+  --teal:   #1A7A6E;
+  --gold:   #B8731A;
+  --purple: #5C2D91;
+  --divider:#D6C9B5;
+  --light:  #F7F2EB;
+  --dark:   #1A1A1A;
+  --gray:   #666;
+  --white:  #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--white);
+  border-bottom: 3px solid var(--gold);
+  padding: 16px 16px 10px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.header-logo {
+  width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto 4px;
+}
+.header-tagline {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--teal);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--navy);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Lato', sans-serif;
+}
+.nav-tab.active {
+  color: #fff;
+  border-bottom-color: var(--gold);
+}
+
+/* ── PAGES ── */
+.page { display: none; padding: 0 0 80px; }
+.page.active { display: block; }
+
+/* ── SECTION ── */
+.section { margin: 0; }
+.section-head {
+  display: flex;
+  align-items: stretch;
+  padding: 14px 16px 10px;
+  background: var(--white);
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 108px;
+  z-index: 10;
+}
+.section-bar {
+  width: 4px;
+  background: var(--teal);
+  border-radius: 2px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.section-sub {
+  font-size: 11px;
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* ── ITEMS ── */
+.items-list { background: var(--white); }
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--divider);
+  gap: 12px;
+  transition: background 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.item:active { background: var(--light); }
+.item:last-child { border-bottom: none; }
+.item-left { flex: 1; min-width: 0; }
+.item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+.item-desc {
+  font-size: 12px;
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.item-photo-hint {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--light);
+  border: 1px dashed var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.item-photo-hint svg { width: 11px; height: 11px; opacity: 0.3; }
+
+/* ── PLATTER TABLE ── */
+.platter-wrap { padding: 0; background: var(--white); }
+.platter-head {
+  display: grid;
+  grid-template-columns: 1fr 56px 70px;
+  background: var(--navy);
+  padding: 8px 16px;
+}
+.platter-head span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  font-family: 'Lato', sans-serif;
+}
+.platter-head span:not(:first-child) { text-align: right; }
+.platter-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 70px;
+  padding: 11px 16px;
+  border-bottom: 0.5px solid var(--divider);
+  align-items: center;
+}
+.platter-row:last-child { border-bottom: none; }
+.platter-row:nth-child(even) { background: var(--light); }
+.platter-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.platter-item-desc {
+  font-size: 11px;
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 1px;
+}
+.platter-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  text-align: right;
+}
+
+/* ── ADD-ONS ── */
+.addons-row {
+  padding: 10px 16px;
+  background: var(--light);
+  border-bottom: 0.5px solid var(--divider);
+  font-size: 12px;
+  color: var(--gray);
+}
+.addon-tag {
+  display: inline-block;
+  border: 0.5px solid var(--divider);
+  border-radius: 10px;
+  padding: 2px 8px;
+  margin: 2px;
+  background: var(--white);
+  font-size: 11px;
+  color: var(--dark);
+}
+
+/* ── SECTION GAP ── */
+.section-gap { height: 12px; background: var(--light); }
+
+/* ── FOOTER ── */
+.page-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.95);
+  border-top: 0.5px solid var(--divider);
+  padding: 6px 16px;
+  font-size: 9px;
+  color: #aaa;
+  font-style: italic;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+/* ── PHOTO MODAL (future use) ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 380px;
+  width: 100%;
+}
+.modal-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--gray);
+}
+.modal-body { padding: 14px 16px 18px; }
+.modal-name { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--navy); }
+.modal-desc { font-size:13px; color:var(--gray); font-style:italic; margin-top:4px; }
+.modal-price { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--gold); margin-top:8px; }
+.modal-close {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+}
+
+.modal-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.modal-placeholder{width:100%;aspect-ratio:4/3;background:#F7F2EB;display:flex;align-items:center;justify-content:center;font-size:13px;color:#aaa;}
+</style>
+</head>
+<body>
+<header class="site-header">
+<img alt="La Resaca Seafood Bar" class="header-logo" src="../logo.jpg"/>
+<div class="header-tagline">Seafood Bar — Menu</div>
+</header>
+<nav class="nav-tabs">
+<div class="nav-tab active" onclick="showPage(0)">Starters</div>
+<div class="nav-tab" onclick="showPage(1)">Ceviches</div>
+<div class="nav-tab" onclick="showPage(2)">Hot Seafood</div>
+<div class="nav-tab" onclick="showPage(3)">Bar &amp; Drinks</div>
+</nav>
+<!-- ══════════════════════════════════════════
+     PAGE 1 — STARTERS · SALADS · COCKTAILS · CEVICHE BOWLS
+     ══════════════════════════════════════════ -->
+<div class="page active" id="pg0">
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Starters</div><div class="section-sub">/ Botanas</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Chiles Gueritos Camaron" data-name="Shrimp-stuffed Peppers" data-photo="starters-shrimp-stuffed-peppers.jpg" data-price="$18" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp-stuffed Peppers</div><div class="item-desc">Chiles Gueritos Camaron</div></div><div class="item-price">$18</div></div>
+<div class="item" data-desc="Chiles Gueritos Camaron Gratinado" data-name="Stuffed Peppers w/ Broiled Cheese" data-photo="starters-stuffed-peppers-w-broiled-cheese.jpg" data-price="$20" onclick="openItem(this)"><div class="item-left"><div class="item-name">Stuffed Peppers w/ Broiled Cheese</div><div class="item-desc">Chiles Gueritos Camaron Gratinado</div></div><div class="item-price">$20</div></div>
+<div class="item" data-desc="Ostion en su concha" data-name="Oysters (10)" data-photo="starters-oysters-10.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Oysters (10)</div><div class="item-desc">Ostion en su concha</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="Almejitas al vapor" data-name="Garlic &amp; Butter Baby Clams" data-photo="starters-garlic-butter-baby-clams.jpg" data-price="$20" onclick="openItem(this)"><div class="item-left"><div class="item-name">Garlic &amp; Butter Baby Clams</div><div class="item-desc">Almejitas al vapor</div></div><div class="item-price">$20</div></div>
+<div class="item" data-desc="Camaron Cucaracha" data-name='Shrimp "Cucaracha"' data-photo="starters-shrimp-cucaracha.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp "Cucaracha"</div><div class="item-desc">Camaron Cucaracha</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="Pulpo a las Brasas" data-name="Grilled Octopus" data-photo="starters-grilled-octopus.jpg" data-price="$40" onclick="openItem(this)"><div class="item-left"><div class="item-name">Grilled Octopus</div><div class="item-desc">Pulpo a las Brasas</div></div><div class="item-price">$40</div></div>
+<div class="item" data-desc="" data-name="Guacamole &amp; Chips" data-photo="starters-guacamole-chips.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Guacamole &amp; Chips</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="Calamar Frito" data-name="Fried Calamari" data-photo="starters-fried-calamari.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fried Calamari</div><div class="item-desc">Calamar Frito</div></div><div class="item-price">$22</div></div>
+<div class="item" data-desc="Chicharron de Pescado" data-name="Fish Rinds" data-photo="starters-fish-rinds.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Rinds</div><div class="item-desc">Chicharron de Pescado</div></div><div class="item-price">$22</div></div>
+<div class="item" data-desc="Ceviche Verde (al momento)" data-name="Green Ceviche" data-photo="starters-green-ceviche.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Green Ceviche</div><div class="item-desc">Ceviche Verde (al momento)</div></div><div class="item-price">$22</div></div>
+<div class="item" data-desc="Ceviche Especial Tatemado" data-name="Roast Pepper Ceviche" data-photo="starters-roast-pepper-ceviche.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Roast Pepper Ceviche</div><div class="item-desc">Ceviche Especial Tatemado</div></div><div class="item-price">$22</div></div>
+<div class="item" data-desc="Tuna, Salmon, or Mixed" data-name="Sashimi" data-photo="starters-sashimi.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Sashimi</div><div class="item-desc">Tuna, Salmon, or Mixed</div></div><div class="item-price">$30</div></div>
+<div class="item" data-desc="Camaron p/Pelar" data-name="Shrimp in Shell" data-photo="starters-shrimp-in-shell.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp in Shell</div><div class="item-desc">Camaron p/Pelar</div></div><div class="item-price">$30</div></div>
+<div class="item" data-desc="Carne Seca" data-name="Beef Jerky" data-photo="starters-beef-jerky.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Beef Jerky</div><div class="item-desc">Carne Seca</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="Aceituna Verde" data-name="Green Olives" data-photo="starters-green-olives.jpg" data-price="$10" onclick="openItem(this)"><div class="item-left"><div class="item-name">Green Olives</div><div class="item-desc">Aceituna Verde</div></div><div class="item-price">$10</div></div>
+<div class="item" data-desc="" data-name='Fresh Clams "Baja Style" (3)' data-photo="starters-fresh-clams-baja-style-3.jpg" data-price="$25" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fresh Clams "Baja Style" (3)</div></div><div class="item-price">$25</div></div>
+<div class="item" data-desc="Almejas gratinadas estilo Ensenada" data-name='Au Gratin Clams "Ensenada" (3)' data-photo="starters-au-gratin-clams-ensenada-3.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Au Gratin Clams "Ensenada" (3)</div><div class="item-desc">Almejas gratinadas estilo Ensenada</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="Ostiones horneados en su concha y gratinados" data-name="Rockefeller Oysters" data-photo="starters-rockefeller-oysters.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Rockefeller Oysters</div><div class="item-desc">Ostiones horneados en su concha y gratinados</div></div><div class="item-price">$28</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Salads</div><div class="section-sub">/ Ensaladas</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Salmon Salad" data-photo="salads-salmon-salad.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Salmon Salad</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Shrimp Salad" data-photo="salads-shrimp-salad.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Salad</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Side Salad" data-photo="salads-side-salad.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Side Salad</div></div><div class="item-price">$12</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Cocktails</div><div class="section-sub">Shrimp, Octopus, Scallop, Snail, Oyster, or combined</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Medium Cocktail" data-photo="cocktails-medium.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Medium</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Large Cocktail" data-photo="cocktails-large.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Large</div></div><div class="item-price">$28</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Ceviche Bowls</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Ceviche de pescado en su jugo" data-name="Fish Ceviche Bowl" data-photo="ceviche-bowls-fish-ceviche-bowl.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Ceviche Bowl</div><div class="item-desc">Ceviche de pescado en su jugo</div></div><div class="item-price">$22</div></div>
+<div class="item" data-desc="Ceviche de Camaron en su jugo" data-name="Shrimp Ceviche Bowl" data-photo="ceviche-bowls-shrimp-ceviche-bowl.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Ceviche Bowl</div><div class="item-desc">Ceviche de Camaron en su jugo</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="Mitotero o Mixto" data-name="Mixed Ceviche" data-photo="ceviche-bowls-mixed-ceviche.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mixed Ceviche</div><div class="item-desc">Mitotero o Mixto</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="Camaron Mango Mahi Mahi" data-name="Mahi Mahi (Mango Shrimp)" data-photo="ceviche-bowls-mahi-mahi-mango-shrimp.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mahi Mahi (Mango Shrimp)</div><div class="item-desc">Camaron Mango Mahi Mahi</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="Camaron c/Piña" data-name="Hawaiian (Pineapple Shrimp)" data-photo="ceviche-bowls-hawaiian-pineapple-shrimp.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Hawaiian (Pineapple Shrimp)</div><div class="item-desc">Camaron c/Piña</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="Atun fresco" data-name="Fresh Tuna" data-photo="ceviche-bowls-fresh-tuna.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fresh Tuna</div><div class="item-desc">Atun fresco</div></div><div class="item-price">$26</div></div>
+<div class="item" data-desc="" data-name="Tuna Mango Habanero" data-photo="ceviche-bowls-tuna-mango-habanero.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Tuna Mango Habanero</div></div><div class="item-price">$28</div></div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     PAGE 2 — AGUACHILES · TOSTADAS · FRESH SEAFOOD · TACOS · SOUPS
+     ══════════════════════════════════════════ -->
+<div class="page" id="pg1">
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Aguachiles</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="El Original / Natural" data-name="Original" data-photo="aguachiles-original.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Original</div><div class="item-desc">El Original / Natural</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="El Rojo" data-name="Red" data-photo="aguachiles-red.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Red</div><div class="item-desc">El Rojo</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="El Verde" data-name="Green" data-photo="aguachiles-green.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Green</div><div class="item-desc">El Verde</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="Los del Negro" data-name="Black" data-photo="aguachiles-black.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Black</div><div class="item-desc">Los del Negro</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="Piquin, habanero, chiltepin, serrano, jalapeño" data-name="Devil Aguachile" data-photo="aguachiles-devil-aguachile.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Devil Aguachile</div><div class="item-desc">Piquin, habanero, chiltepin, serrano, jalapeño</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="El Mixto" data-name="Mixed" data-photo="aguachiles-mixed.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mixed</div><div class="item-desc">El Mixto</div></div><div class="item-price">$30</div></div>
+<div class="item" data-desc="" data-name="Mango / Habanero" data-photo="aguachiles-mango-habanero.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mango / Habanero</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="Camaron y Callo" data-name="Shrimp &amp; Scallop" data-photo="aguachiles-shrimp-scallop.jpg" data-price="$42" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp &amp; Scallop</div><div class="item-desc">Camaron y Callo</div></div><div class="item-price">$42</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Tostadas</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Fish Ceviche" data-photo="tostadas-fish-ceviche.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Ceviche</div></div><div class="item-price">$8</div></div>
+<div class="item" data-desc="" data-name="Shrimp Ceviche" data-photo="tostadas-shrimp-ceviche.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Ceviche</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="Octopus" data-photo="tostadas-octopus.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Octopus</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Camaron Cocido" data-photo="tostadas-camaron-cocido.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Camaron Cocido</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Mixta (La Torre)" data-photo="tostadas-mixta-la-torre.jpg" data-price="$25" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mixta (La Torre)</div></div><div class="item-price">$25</div></div>
+<div class="item" data-desc="Layers of fresh tuna" data-name="Altata" data-photo="tostadas-altata.jpg" data-price="$17" onclick="openItem(this)"><div class="item-left"><div class="item-name">Altata</div><div class="item-desc">Layers of fresh tuna</div></div><div class="item-price">$17</div></div>
+<div class="item" data-desc="Lime-cured Shrimp" data-name="Camaron Curtido" data-photo="tostadas-camaron-curtido.jpg" data-price="$17" onclick="openItem(this)"><div class="item-left"><div class="item-name">Camaron Curtido</div><div class="item-desc">Lime-cured Shrimp</div></div><div class="item-price">$17</div></div>
+<div class="item" data-desc="Shrimp ceviche and cooked shrimp" data-name="Ahogada" data-photo="tostadas-ahogada.jpg" data-price="$17" onclick="openItem(this)"><div class="item-left"><div class="item-name">Ahogada</div><div class="item-desc">Shrimp ceviche and cooked shrimp</div></div><div class="item-price">$17</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Fresh Seafood</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Fish &amp; Shrimp Ceviche w/ Scallop, Octopus &amp; Snail" data-name="Botana La Resaca" data-photo="fresh-seafood-botana-la-resaca.jpg" data-price="$32" onclick="openItem(this)"><div class="item-left"><div class="item-name">Botana La Resaca</div><div class="item-desc">Fish &amp; Shrimp Ceviche w/ Scallop, Octopus &amp; Snail</div></div><div class="item-price">$32</div></div>
+<div class="item" data-desc="Callo de hacha" data-name="Fresh Scallop" data-photo="fresh-seafood-fresh-scallop.jpg" data-price="$42" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fresh Scallop</div><div class="item-desc">Callo de hacha</div></div><div class="item-price">$42</div></div>
+<div class="item" data-desc="Fish &amp; Shrimp Ceviche w/ Scallop, Octopus &amp; Oyster" data-name="Volcan" data-photo="fresh-seafood-volcan.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Volcan</div><div class="item-desc">Fish &amp; Shrimp Ceviche w/ Scallop, Octopus &amp; Oyster</div></div><div class="item-price">$30</div></div>
+<div class="item" data-desc="Camaron cocido" data-name="Cooked Shrimp" data-photo="fresh-seafood-cooked-shrimp.jpg" data-price="$26" onclick="openItem(this)"><div class="item-left"><div class="item-name">Cooked Shrimp</div><div class="item-desc">Camaron cocido</div></div><div class="item-price">$26</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Tacos</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Fish Taco" data-photo="tacos-fish-taco.jpg" data-price="$6" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Taco</div></div><div class="item-price">$6</div></div>
+<div class="item" data-desc="Quesadilla de maiz con camaron, pulpo, callo y caracol guisados" data-name="Tiki" data-photo="tacos-tiki.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Tiki</div><div class="item-desc">Quesadilla de maiz con camaron, pulpo, callo y caracol guisados</div></div><div class="item-price">$8</div></div>
+<div class="item" data-desc="" data-name="Shrimp Taco" data-photo="tacos-shrimp-taco.jpg" data-price="$7" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Taco</div></div><div class="item-price">$7</div></div>
+<div class="item" data-desc="" data-name="Shrimp Chipotle" data-photo="tacos-shrimp-chipotle.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Chipotle</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="Octopus" data-photo="tacos-octopus.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Octopus</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="Quesadilla de maiz con camaron guisado" data-name="Capitan / Gobernador" data-photo="tacos-capitan-gobernador.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Capitan / Gobernador</div><div class="item-desc">Quesadilla de maiz con camaron guisado</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="Camaron enchilado en costra de queso" data-name="Quesarron" data-photo="tacos-quesarron.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Quesarron</div><div class="item-desc">Camaron enchilado en costra de queso</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="Con camaron y queso crema" data-name="Chile Relleno" data-photo="tacos-chile-relleno.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Chile Relleno</div><div class="item-desc">Con camaron y queso crema</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="Machaca de Camaron" data-photo="tacos-machaca-de-camaron.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Machaca de Camaron</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="Mantarraya" data-photo="tacos-mantarraya.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mantarraya</div></div><div class="item-price">$8</div></div>
+<div class="item" data-desc="Tortilla de harina grande con mariscos guisados" data-name="Resaca Burrito" data-photo="tacos-resaca-burrito.jpg" data-price="$18" onclick="openItem(this)"><div class="item-left"><div class="item-name">Resaca Burrito</div><div class="item-desc">Tortilla de harina grande con mariscos guisados</div></div><div class="item-price">$18</div></div>
+<div class="item" data-desc="3 Gourmet Tacos" data-name="Taco Mix" data-photo="tacos-taco-mix.jpg" data-price="$22" onclick="openItem(this)"><div class="item-left"><div class="item-name">Taco Mix</div><div class="item-desc">3 Gourmet Tacos</div></div><div class="item-price">$22</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Soups</div><div class="section-sub">/ Caldos</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Caldo de Camaron" data-name="Shrimp Soup" data-photo="soups-shrimp-soup.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Soup</div><div class="item-desc">Caldo de Camaron</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="Caldo de Pescado" data-name="Fish Soup" data-photo="soups-fish-soup.jpg" data-price="$20" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Soup</div><div class="item-desc">Caldo de Pescado</div></div><div class="item-price">$20</div></div>
+<div class="item" data-desc="Caldo 7 Mares" data-name="7 Seas Soup" data-photo="soups-7-seas-soup.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">7 Seas Soup</div><div class="item-desc">Caldo 7 Mares</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="Bichi (consome)" data-name="Broth" data-photo="soups-broth.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Broth</div><div class="item-desc">Bichi (consome)</div></div><div class="item-price">$8</div></div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     PAGE 3 — HOT SEAFOOD · JUMBO SHRIMP · FISH · MARISCADA · PLATTERS
+     ══════════════════════════════════════════ -->
+<div class="page" id="pg2">
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Hot Seafood</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Louisiana Style — crab, mussels, sausage, corn &amp; potatoes" data-name="Cajun Shrimp Platter" data-photo="hot-seafood-cajun-shrimp-platter.jpg" data-price="$120" onclick="openItem(this)"><div class="item-left"><div class="item-name">Cajun Shrimp Platter</div><div class="item-desc">Louisiana Style — crab, mussels, sausage, corn &amp; potatoes</div></div><div class="item-price">$120</div></div>
+<div class="item" data-desc="" data-name="Cajun Shrimp Half Platter" data-photo="hot-seafood-cajun-shrimp-half-platter.jpg" data-price="$80" onclick="openItem(this)"><div class="item-left"><div class="item-name">Cajun Shrimp Half Platter</div></div><div class="item-price">$80</div></div>
+<div class="item" data-desc="Beans, rice, handmade flour tortillas" data-name="Puerto Nuevo Style Lobster" data-photo="hot-seafood-puerto-nuevo-style-lobster.jpg" data-price="$48" onclick="openItem(this)"><div class="item-left"><div class="item-name">Puerto Nuevo Style Lobster</div><div class="item-desc">Beans, rice, handmade flour tortillas</div></div><div class="item-price">$48</div></div>
+<div class="item" data-desc="" data-name="Goliath Fish" data-photo="hot-seafood-goliath-fish.jpg" data-price="$90" onclick="openItem(this)"><div class="item-left"><div class="item-name">Goliath Fish</div></div><div class="item-price">$90</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Jumbo Shrimp</div><div class="section-sub">/ Camaron Jumbo</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Empanizado" data-name="Breaded" data-photo="jumbo-shrimp-breaded.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Breaded</div><div class="item-desc">Empanizado</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="Al Ajillo" data-name="Garlic" data-photo="jumbo-shrimp-garlic.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Garlic</div><div class="item-desc">Al Ajillo</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="A la Diabla" data-photo="jumbo-shrimp-a-la-diabla.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">A la Diabla</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Veracruz" data-photo="jumbo-shrimp-veracruz.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Veracruz</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="Con queso y envueltos con tocino" data-name="Costa Azul" data-photo="jumbo-shrimp-costa-azul.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Costa Azul</div><div class="item-desc">Con queso y envueltos con tocino</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="Al Coco" data-name="Coconut" data-photo="jumbo-shrimp-coconut.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Coconut</div><div class="item-desc">Al Coco</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Albanil" data-photo="jumbo-shrimp-albanil.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Albanil</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Zarandeados" data-photo="jumbo-shrimp-zarandeados.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Zarandeados</div></div><div class="item-price">$30</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Fish</div><div class="section-sub">/ Pescado</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Pescado Culichi" data-photo="fish-pescado-culichi.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Pescado Culichi</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="" data-name="Zarandeado" data-photo="fish-zarandeado.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Zarandeado</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="" data-name="Fried / Frito" data-photo="fish-fried-frito.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fried / Frito</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Relleno de Marisco" data-photo="fish-relleno-de-marisco.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Relleno de Marisco</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Empapelado" data-photo="fish-empapelado.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Empapelado</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Plancha" data-photo="fish-plancha.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Plancha</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Veracruzana" data-photo="fish-veracruzana.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Veracruzana</div></div><div class="item-price">$24</div></div>
+<div class="item" data-desc="" data-name="Lemon Pepper Salmon" data-photo="fish-lemon-pepper-salmon.jpg" data-price="$24" onclick="openItem(this)"><div class="item-left"><div class="item-name">Lemon Pepper Salmon</div></div><div class="item-price">$24</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Mariscada</div><div class="section-sub">/ 4–6 people · $99</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Costa azul, plancha, empanizado, chiles gueritos, ajillo, pulpo, ensalada, rice, beans &amp; tortilla" data-name="Hot Mariscada" data-photo="mariscada-hot.jpg" data-price="$99" onclick="openItem(this)"><div class="item-left"><div class="item-name">Hot</div><div class="item-desc">Costa azul, plancha, empanizado, chiles gueritos, ajillo, pulpo, ensalada, rice, beans &amp; tortilla</div></div><div class="item-price">$99</div></div>
+<div class="item" data-desc="Aguachile, ostion, pulpo, camaron, caracol, callo, almejitas, ceviche de pescado y camaron" data-name="Fresh Mariscada" data-photo="mariscada-fresh.jpg" data-price="$99" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fresh</div><div class="item-desc">Aguachile, ostion, pulpo, camaron, caracol, callo, almejitas, ceviche de pescado y camaron</div></div><div class="item-price">$99</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Platters</div><div class="section-sub">/ Charolas</div></div></div>
+<div class="platter-wrap">
+<div class="platter-head"><span>Item</span><span>½</span><span>Full</span></div>
+<div class="platter-row"><div><div class="platter-item-name">Seafood (fresh or hot)</div><div class="platter-item-desc">Mariscada fría o caliente</div></div><div class="platter-price">$79</div><div class="platter-price">$99</div></div>
+<div class="platter-row"><div><div class="platter-item-name">Aguachile Platter</div><div class="platter-item-desc">Rojo, verde, o mixto</div></div><div class="platter-price">$79</div><div class="platter-price">$99</div></div>
+<div class="platter-row"><div><div class="platter-item-name">Shrimp Ceviche</div><div class="platter-item-desc">Ceviche de Camaron</div></div><div class="platter-price">$79</div><div class="platter-price">$99</div></div>
+<div class="platter-row"><div><div class="platter-item-name">Fish Ceviche</div><div class="platter-item-desc">Ceviche de Pescado</div></div><div class="platter-price">$55</div><div class="platter-price">$85</div></div>
+<div class="platter-row"><div><div class="platter-item-name">Stuffed Peppers &amp; Costa Azul Shrimp</div><div class="platter-item-desc">Chiles Gueritos y Camaron Costa Azul</div></div><div class="platter-price">$75</div><div class="platter-price">$95</div></div>
+<div class="platter-row"><div><div class="platter-item-name">Gourmet Tacos (12) over Rice</div></div><div class="platter-price">—</div><div class="platter-price">$70</div></div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     PAGE 4 — CLAMATOS · KIDS · BEER · SOFT DRINKS
+     ══════════════════════════════════════════ -->
+<div class="page" id="pg3">
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Clamatos</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="Cucumber, clam, celery" data-name="Classic Clamato" data-photo="clamatos-classic-clamato.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Classic Clamato</div><div class="item-desc">Cucumber, clam, celery</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="King Clamato" data-photo="clamatos-king-clamato.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">King Clamato</div></div><div class="item-price">$16</div></div>
+</div>
+<div class="addons-row">+ $4 each: <span class="addon-tag">Beef Jerky</span><span class="addon-tag">Shrimp</span><span class="addon-tag">Octopus</span><span class="addon-tag">Green Olives</span><span class="addon-tag">Scallop</span></div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Kids Menu</div><div class="section-sub">/ under 10 · includes beverage</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Mini Shrimp Cocktail" data-photo="kids-menu-mini-shrimp-cocktail.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mini Shrimp Cocktail</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Fish Fingers w/ Fries" data-photo="kids-menu-fish-fingers-w-fries.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Fish Fingers w/ Fries</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Shrimp Fingers w/ Fries" data-photo="kids-menu-shrimp-fingers-w-fries.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Shrimp Fingers w/ Fries</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Quesadilla w/ Fries" data-photo="kids-menu-quesadilla-w-fries.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Quesadilla w/ Fries</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Chicken Fingers w/ Fries" data-photo="kids-menu-chicken-fingers-w-fries.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Chicken Fingers w/ Fries</div></div><div class="item-price">$12</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Bar Specialties</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Carajillo" data-photo="bar-specialties-carajillo.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Carajillo</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Resacarita" data-photo="bar-specialties-resacarita.jpg" data-price="$18" onclick="openItem(this)"><div class="item-left"><div class="item-name">Resacarita</div></div><div class="item-price">$18</div></div>
+<div class="item" data-desc="" data-name="Chili Mango Mangarita" data-photo="bar-specialties-chili-mango-mangarita.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Chili Mango Mangarita</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Mint to Be Mojito" data-photo="bar-specialties-mint-to-be-mojito.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mint to Be Mojito</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Blue Lagoon Tropical" data-photo="bar-specialties-blue-lagoon-tropical.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Blue Lagoon Tropical</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Very Berries Margarita" data-photo="bar-specialties-very-berries-margarita.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Very Berries Margarita</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Chabela Flight" data-photo="bar-specialties-chabela-flight.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Chabela Flight</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Spicy Margarita" data-photo="bar-specialties-spicy-margarita.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Spicy Margarita</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Resaca Mai Tai" data-photo="bar-specialties-resaca-mai-tai.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Resaca Mai Tai</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Pink Martini" data-photo="bar-specialties-pink-martini.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Pink Martini</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Piña Colada" data-photo="bar-specialties-pina-colada.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Piña Colada</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="It's Peachy — Jack Daniels" data-photo="bar-specialties-it-s-peachy-jack-daniels.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">It's Peachy — Jack Daniels</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Clamato Drink" data-photo="bar-specialties-clamato-drink.jpg" data-price="$14" onclick="openItem(this)"><div class="item-left"><div class="item-name">Clamato Drink</div></div><div class="item-price">$14</div></div>
+<div class="item" data-desc="" data-name="Oyster Shots (4)" data-photo="bar-specialties-oyster-shots-4.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Oyster Shots (4)</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Champagne / Mimosa" data-photo="bar-specialties-champagne-mimosa.jpg" data-price="$10" onclick="openItem(this)"><div class="item-left"><div class="item-name">Champagne / Mimosa</div></div><div class="item-price">$10</div></div>
+<div class="item" data-desc="" data-name="Mix Drinks / Premium" data-photo="bar-specialties-mix-drinks-premium.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mix Drinks / Premium</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Wine" data-photo="bar-specialties-wine.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Wine</div></div><div class="item-price">$8</div></div>
+<div class="item" data-desc="" data-name="Don Julio" data-photo="bar-specialties-don-julio.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Don Julio</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Mezcal" data-photo="bar-specialties-mezcal.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Mezcal</div></div><div class="item-price">$16</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Beer</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Chabela" data-photo="beer-chabela.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Chabela</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="Michelada" data-photo="beer-michelada.jpg" data-price="$8" onclick="openItem(this)"><div class="item-left"><div class="item-name">Michelada</div></div><div class="item-price">$8</div></div>
+<div class="item" data-desc="" data-name="Cubana" data-photo="beer-cubana.jpg" data-price="$9" onclick="openItem(this)"><div class="item-left"><div class="item-name">Cubana</div></div><div class="item-price">$9</div></div>
+<div class="item" data-desc="" data-name="King Chabela" data-photo="beer-king-chabela.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">King Chabela</div></div><div class="item-price">$16</div></div>
+<div class="item" data-desc="" data-name="Domestic Draft" data-photo="beer-domestic-draft.jpg" data-price="$5" onclick="openItem(this)"><div class="item-left"><div class="item-name">Domestic Draft</div></div><div class="item-price">$5</div></div>
+<div class="item" data-desc="" data-name="Imported Draft" data-photo="beer-imported-draft.jpg" data-price="$5.50" onclick="openItem(this)"><div class="item-left"><div class="item-name">Imported Draft</div></div><div class="item-price">$5.50</div></div>
+<div class="item" data-desc="" data-name="Domestic Pitcher" data-photo="beer-domestic-pitcher.jpg" data-price="$15" onclick="openItem(this)"><div class="item-left"><div class="item-name">Domestic Pitcher</div></div><div class="item-price">$15</div></div>
+<div class="item" data-desc="" data-name="Imported Pitcher" data-photo="beer-imported-pitcher.jpg" data-price="$18" onclick="openItem(this)"><div class="item-left"><div class="item-name">Imported Pitcher</div></div><div class="item-price">$18</div></div>
+<div class="item" data-desc="" data-name="Domestic Bottled Beer" data-photo="beer-domestic-bottled.jpg" data-price="$6" onclick="openItem(this)"><div class="item-left"><div class="item-name">Domestic Bottled Beer</div></div><div class="item-price">$6</div></div>
+<div class="item" data-desc="" data-name="Imported Bottled Beer" data-photo="beer-imported-bottled.jpg" data-price="$6.50" onclick="openItem(this)"><div class="item-left"><div class="item-name">Imported Bottled Beer</div></div><div class="item-price">$6.50</div></div>
+<div class="item" data-desc="" data-name="Domestic Beer Bucket (6)" data-photo="beer-domestic-bucket-6.jpg" data-price="$28" onclick="openItem(this)"><div class="item-left"><div class="item-name">Domestic Beer Bucket (6)</div></div><div class="item-price">$28</div></div>
+<div class="item" data-desc="" data-name="Imported Beer Bucket (6)" data-photo="beer-imported-bucket-6.jpg" data-price="$30" onclick="openItem(this)"><div class="item-left"><div class="item-name">Imported Beer Bucket (6)</div></div><div class="item-price">$30</div></div>
+<div class="item" data-desc="" data-name="Caguama" data-photo="beer-caguama.jpg" data-price="$12" onclick="openItem(this)"><div class="item-left"><div class="item-name">Caguama</div></div><div class="item-price">$12</div></div>
+<div class="item" data-desc="" data-name="Caguama Preparada" data-photo="beer-caguama-preparada.jpg" data-price="$16" onclick="openItem(this)"><div class="item-left"><div class="item-name">Caguama Preparada</div></div><div class="item-price">$16</div></div>
+</div>
+</div>
+<div class="section-gap"></div>
+<div class="section">
+<div class="section-head"><div class="section-bar"></div><div><div class="section-title">Soft Drinks</div></div></div>
+<div class="items-list">
+<div class="item" data-desc="" data-name="Soda" data-photo="soft-drinks-soda.jpg" data-price="$5" onclick="openItem(this)"><div class="item-left"><div class="item-name">Soda</div></div><div class="item-price">$5</div></div>
+<div class="item" data-desc="" data-name="Ice Tea" data-photo="soft-drinks-ice-tea.jpg" data-price="$5" onclick="openItem(this)"><div class="item-left"><div class="item-name">Ice Tea</div></div><div class="item-price">$5</div></div>
+<div class="item" data-desc="" data-name="Coffee" data-photo="soft-drinks-coffee.jpg" data-price="$5" onclick="openItem(this)"><div class="item-left"><div class="item-name">Coffee</div></div><div class="item-price">$5</div></div>
+</div>
+</div>
+</div>
+<!-- ── FOOTER ── -->
+<div class="page-footer">Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.</div>
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+<div class="modal-box" onclick="event.stopPropagation()">
+<div id="modal-photo-area"></div>
+<div class="modal-body">
+<div class="modal-name" id="modal-name"></div>
+<div class="modal-desc" id="modal-desc"></div>
+<div class="modal-price" id="modal-price"></div>
+<button class="modal-close" onclick="closeModal()">Close</button>
+</div>
+</div>
+</div>
+
+<script>
+function showPage(idx){
+  document.querySelectorAll('.page').forEach(function(p,i){p.classList.toggle('active',i===idx);});
+  document.querySelectorAll('.nav-tab').forEach(function(b,i){b.classList.toggle('active',i===idx);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openItem(el){
+  document.getElementById('modal-name').textContent=el.getAttribute('data-name')||'';
+  document.getElementById('modal-desc').textContent=el.getAttribute('data-desc')||'';
+  document.getElementById('modal-price').textContent=el.getAttribute('data-price')||'';
+  var pa=document.getElementById('modal-photo-area');
+  var photo=el.getAttribute('data-photo');
+  pa.innerHTML='<div class="modal-placeholder">Loading…</div>';
+  var img=new Image();
+  img.className='modal-photo';
+  img.alt=el.getAttribute('data-name')||'';
+  img.onload=function(){pa.innerHTML='';pa.appendChild(img);};
+  img.onerror=function(){pa.innerHTML='<div class="modal-placeholder">📷 Photo coming soon</div>';};
+  img.src='../photos/'+photo;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+var tx=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;});
+document.addEventListener('touchend',function(e){
+  if(document.getElementById('modal').classList.contains('open'))return;
+  var dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)<60)return;
+  var tabs=document.querySelectorAll('.nav-tab');
+  var a=Array.from(tabs).findIndex(function(t){return t.classList.contains('active');});
+  if(dx<0&&a<tabs.length-1)showPage(a+1);
+  if(dx>0&&a>0)showPage(a-1);
+});
+</script></body>
+</html>
